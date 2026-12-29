@@ -1,158 +1,1102 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Casa dos Filhotes — Amor em cada patinha</title>
+  <meta name="description" content="Canil Casa dos Filhotes: filhotes saudáveis, criados em ambiente familiar com muito amor, carinho e compromisso." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink-bg: #fff5f8;
+      --pink-blush: #ffe6ee;
+      --pink-hot: #ef4d90;
+      --pink-deep: #db3178;
+      --gold-dark: #8e5912;
+      --gold-mid: #c48926;
+      --gold-bright: #f4d37b;
+      --gold-soft: #fbf0cf;
+      --brown-text: #4c2a12;
+      --brown-muted: #7b5539;
+      --surface: #ffffff;
+      --border-pink: #f4cad8;
+      --shadow-soft: 0 14px 36px rgba(142, 89, 18, 0.1);
+      --shadow-pink: 0 12px 26px rgba(219, 49, 120, 0.28);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
 
-    <title>Casa dos Filhotes | Canil</title>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--pink-bg);
+      color: var(--brown-text);
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1240px, calc(100% - 2rem)); margin: 0 auto; }
 
-    <style>
-        body {
-            margin: 0;
-            background-color: #0a0a0a;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
+    /* Floating Navbar */
+    .floating-nav-wrap {
+      position: fixed;
+      top: 12px;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 0 1rem;
+      pointer-events: none;
+    }
+    .floating-nav {
+      pointer-events: auto;
+      width: min(1220px, 100%);
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+      padding: 0.48rem 0.9rem 0.48rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      box-shadow: 0 10px 28px rgba(142, 89, 18, 0.12);
+      border: 1px solid rgba(244, 202, 216, 0.8);
+    }
+    .nav-brand { display: inline-flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+    .nav-brand-text { display: flex; flex-direction: column; line-height: 0.95; }
+    .nav-brand-top { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 0.96rem; color: var(--gold-mid); }
+    .nav-brand-script { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 1.55rem; color: var(--pink-hot); margin-top: -2px; }
+    .nav-divider { width: 1px; height: 30px; background: #e5d2c5; flex-shrink: 0; }
+    .nav-links { flex: 1; display: flex; align-items: center; gap: 0.9rem; }
+    .nav-spacer { flex: 1; }
+    .nav-pill-active {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: linear-gradient(180deg, #ff8db8 0%, #ef5493 100%);
+      color: #fff; font-weight: 700; font-size: 0.92rem;
+      padding: 0.48rem 1.05rem; border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(239, 84, 147, 0.3);
+    }
+    .nav-link {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 700; font-size: 0.92rem; color: var(--brown-text);
+      white-space: nowrap; transition: color 0.15s ease;
+    }
+    .nav-link:hover { color: var(--pink-hot); }
+    .icon-gold { color: var(--gold-mid); }
+    .icon-gold-dark { color: #7c4d21; }
+    .nav-cta-pink {
+      display: inline-flex; align-items: center; gap: 0.42rem;
+      background: linear-gradient(180deg, #ff7eb0 0%, #e94a8b 100%);
+      color: #fff; font-weight: 800; font-size: 0.9rem;
+      padding: 0.52rem 1.15rem; border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(233, 74, 139, 0.34);
+      white-space: nowrap; transition: transform 0.15s ease;
+    }
+    .nav-cta-pink:hover { transform: translateY(-1px); }
+    .nav-mobile-toggle {
+      display: none; margin-left: auto; border: 1px solid var(--border-pink);
+      background: var(--pink-blush); color: var(--brown-text);
+      width: 40px; height: 40px; border-radius: 999px; font-size: 1.15rem; cursor: pointer;
+    }
 
-        header {
-            background-color: #000;
-            padding: 25px;
-            text-align: center;
-            border-bottom: 2px solid #d4af37;
-        }
+    /* Hero */
+    .hero-banner {
+      position: relative;
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 98px;
+      overflow: hidden;
+      background: #ffe6ee;
+    }
+    .hero-bg-media { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg-img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+    .hero-bg-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(255,240,245,0.86) 0%, rgba(255,232,240,0.22) 38%, rgba(255,224,234,0.08) 70%, rgba(255,236,242,0.84) 100%);
+    }
+    .deco-paw { position: absolute; z-index: 1; pointer-events: none; opacity: 0.72; }
+    .paw-pink-1 { top: 120px; left: 2%; color: #ff87b2; transform: rotate(-22deg); }
+    .paw-gold-1 { top: 106px; left: 33%; color: var(--gold-mid); transform: rotate(-16deg); }
+    .paw-pink-2 { top: 185px; left: 31%; color: #ff7dad; transform: rotate(-28deg); }
+    .paw-pink-3 { top: 136px; right: 30%; color: #ff83b0; transform: rotate(22deg); }
+    .paw-gold-2 { top: 196px; right: 26%; color: var(--gold-mid); transform: rotate(18deg); }
 
-        header h1 {
-            color: #d4af37;
-            font-size: 35px;
-        }
+    .hero-stage {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1.35fr 1fr;
+      align-items: start; gap: 1rem;
+      padding-top: 1.5rem; padding-bottom: 12.5rem;
+    }
+    .hero-left-quote, .hero-right-quote { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 1rem; }
+    .script-quote {
+      font-family: 'Dancing Script', cursive; font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+      font-weight: 700; line-height: 1.12; color: var(--brown-text); margin: 0;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+    }
+    .script-quote span { color: var(--pink-deep); }
+    .script-list {
+      list-style: none; margin: 0; padding: 0;
+      font-family: 'Dancing Script', cursive; font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 700; line-height: 1.1; color: var(--gold-dark);
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+    }
+    .quote-flourish { width: 170px; height: 28px; margin-top: 0.35rem; }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-        }
+    .hero-emblem { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .hero-house-svg { width: min(360px, 85vw); height: auto; filter: drop-shadow(0 6px 14px rgba(142, 89, 18, 0.2)); }
+    .hero-emblem-text { margin-top: -54px; display: flex; flex-direction: column; align-items: center; }
+    .hero-title-top {
+      font-family: 'Playfair Display', Georgia, serif; font-weight: 800;
+      font-size: clamp(2.1rem, 4vw, 3.3rem); line-height: 1;
+      background: linear-gradient(180deg, #b87e20 0%, #f1cc6e 48%, #8f5811 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.85));
+    }
+    .hero-title-script {
+      font-family: 'Dancing Script', cursive; font-weight: 700;
+      font-size: clamp(3.6rem, 7vw, 5.5rem); line-height: 0.92;
+      color: var(--pink-hot);
+      text-shadow: 0 4px 16px rgba(255, 255, 255, 0.9), 0 2px 0 rgba(219, 49, 120, 0.2);
+    }
+    .hero-tagline-caps {
+      margin-top: 0.25rem; font-size: clamp(0.75rem, 1.3vw, 0.98rem);
+      font-weight: 800; letter-spacing: 0.22em; color: var(--gold-dark);
+      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95);
+    }
+    .hero-flourish { width: 240px; height: 32px; margin-top: 0.15rem; }
 
-        .banner {
-            text-align: center;
-            padding: 80px 20px;
-            background: linear-gradient(#111, #30200a);
-        }
+    /* Trust Bar */
+    .hero-trust-strip {
+      position: relative; z-index: 3;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,240,245,0.97) 100%);
+      backdrop-filter: blur(8px); padding: 1rem 0 1.4rem;
+      border-top: 1px solid rgba(244, 202, 216, 0.65);
+    }
+    .hero-trust-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+    .trust-items { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 0.65rem; font-size: 0.88rem; font-weight: 800; line-height: 1.15; color: var(--brown-text); }
+    .trust-ring {
+      width: 48px; height: 48px; border-radius: 999px;
+      border: 2.5px solid var(--gold-mid); background: #fff; color: var(--gold-dark);
+      display: grid; place-items: center;
+      box-shadow: 0 4px 12px rgba(196, 137, 38, 0.22); flex-shrink: 0;
+    }
+    .btn-hero-cta {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.92rem 1.85rem; border-radius: 999px; border: 2px solid #fff;
+      background: linear-gradient(180deg, #ff7eb5 0%, #ea3f84 65%, #d62670 100%);
+      color: #fff; font-family: 'Dancing Script', cursive; font-size: 1.55rem; font-weight: 700;
+      box-shadow: var(--shadow-pink), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+      transition: transform 0.16s ease, box-shadow 0.16s ease; white-space: nowrap;
+    }
+    .btn-hero-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(219, 49, 120, 0.36); }
+    .cta-arrow { font-family: 'Nunito', sans-serif; font-size: 1.35rem; line-height: 1; }
 
-        .banner h2 {
-            color: #d4af37;
-            font-size: 40px;
-        }
+    .hero-wave-gold { position: relative; z-index: 3; height: 62px; background: #fff; margin-top: -2px; }
+    .hero-wave-gold svg { width: 100%; height: 100%; display: block; }
+    .wave-paw-center {
+      position: absolute; left: 50%; top: 4px; transform: translateX(-50%);
+      color: var(--gold-mid); filter: drop-shadow(0 2px 4px rgba(255,255,255,0.9));
+    }
 
-        .banner p {
-            font-size: 18px;
-        }
+    /* Sections */
+    .section-blush { background: linear-gradient(180deg, var(--pink-blush) 0%, #fff1f5 100%); padding: 4.5rem 0; }
+    .section-cream { background: linear-gradient(180deg, #fffafd 0%, #fff5f8 100%); padding: 4.5rem 0; }
+    .section-eyebrow {
+      display: inline-block; padding: 0.28rem 0.85rem; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border-pink); color: var(--pink-deep);
+      font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      line-height: 1.15; margin: 0.75rem 0 0.7rem; color: var(--brown-text);
+    }
+    .section-title span { font-family: 'Dancing Script', cursive; font-size: 1.25em; color: var(--pink-hot); font-weight: 700; }
+    .section-header-center { text-align: center; max-width: 680px; margin: 0 auto 2.5rem; }
+    .body-lead { font-size: 1.06rem; color: var(--brown-muted); margin: 0 0 1.4rem; }
+    .body-muted { color: var(--brown-muted); margin: 0; }
+    .muted-sm { color: var(--brown-muted); font-size: 0.92rem; margin: 0 0 1rem; }
 
-        .botao {
-            display: inline-block;
-            background: #d4af37;
-            color: black;
-            padding: 15px 25px;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            margin-top: 20px;
-        }
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center; }
+    .about-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; }
+    .mini-card {
+      background: rgba(255,255,255,0.88); border: 1px solid var(--border-pink);
+      border-radius: var(--radius-md); padding: 1rem; display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .mini-card strong { color: var(--gold-dark); font-size: 0.95rem; }
+    .mini-card span { color: var(--brown-muted); font-size: 0.88rem; }
+    .about-collage { display: flex; flex-direction: column; gap: 0.95rem; }
+    .breed-mini-card {
+      display: flex; align-items: center; gap: 1rem; background: #fff;
+      border-radius: var(--radius-md); padding: 0.7rem; border: 1px solid var(--border-pink);
+      box-shadow: var(--shadow-soft);
+    }
+    .breed-mini-img { width: 78px; height: 78px; object-fit: cover; border-radius: 14px; flex-shrink: 0; }
+    .breed-mini-card strong { display: block; font-size: 1rem; }
+    .breed-mini-card span { font-size: 0.86rem; color: var(--brown-muted); }
 
-        section {
-            padding: 40px 20px;
-            text-align: center;
-        }
+    /* Catalog */
+    .catalog-filters { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .filter-pill {
+      border: 1px solid var(--border-pink); background: #fff; color: var(--brown-text);
+      font-weight: 700; font-size: 0.88rem; padding: 0.5rem 1rem; border-radius: 999px;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .filter-pill-sm { padding: 0.42rem 0.88rem; font-size: 0.84rem; }
+    .filter-pill.is-active {
+      background: linear-gradient(180deg, #ff7eb5 0%, #ea3f84 100%);
+      color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(234, 63, 132, 0.28);
+    }
+    .puppies-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 1.4rem; }
+    .puppy-card {
+      background: #fff; border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--border-pink); box-shadow: var(--shadow-soft);
+      display: flex; flex-direction: column; transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .puppy-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(142, 89, 18, 0.15); }
+    .puppy-image-wrap { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--pink-blush); }
+    .puppy-image { width: 100%; height: 100%; object-fit: cover; }
+    .puppy-status {
+      position: absolute; top: 12px; left: 12px; padding: 0.28rem 0.72rem;
+      border-radius: 999px; font-size: 0.76rem; font-weight: 800; color: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+    .status-disponivel { background: linear-gradient(135deg, #2fb87e, #1e9663); }
+    .status-reservado { background: linear-gradient(135deg, #d89b32, #b37817); }
+    .status-vendido { background: #8e7b84; }
+    .puppy-body { padding: 1.15rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; }
+    .puppy-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; }
+    .puppy-breed { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-mid); }
+    .puppy-top h3 { margin: 0.1rem 0 0; font-size: 1.32rem; }
+    .puppy-price { color: var(--pink-deep); font-size: 1.15rem; white-space: nowrap; }
+    .puppy-meta { margin: 0; font-size: 0.86rem; font-weight: 700; color: var(--brown-muted); }
+    .puppy-desc { margin: 0; font-size: 0.9rem; color: var(--brown-muted); flex: 1; }
+    .puppy-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .chip-gold, .chip-pink, .chip-cream { font-size: 0.74rem; font-weight: 700; padding: 0.22rem 0.58rem; border-radius: 999px; }
+    .chip-gold { background: var(--gold-soft); color: var(--gold-dark); }
+    .chip-pink { background: var(--pink-blush); color: var(--pink-deep); }
+    .chip-cream { background: #f5ebe3; color: var(--brown-text); }
+    .puppy-actions { display: flex; gap: 0.55rem; margin-top: 0.35rem; }
+    .btn-pink-gloss {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      border: none; border-radius: 999px;
+      background: linear-gradient(180deg, #ff7eb5 0%, #ea3f84 100%);
+      color: #fff; font-weight: 800; font-size: 0.92rem; padding: 0.72rem 1.2rem;
+      cursor: pointer; box-shadow: 0 8px 20px rgba(234, 63, 132, 0.28);
+    }
+    .btn-pink-gloss:disabled { background: #c9b9be; box-shadow: none; cursor: not-allowed; }
+    .btn-sm-full { flex: 1; }
+    .btn-full { width: 100%; }
+    .btn-wa-icon {
+      width: 44px; height: 44px; border-radius: 999px; background: #25d366; color: #fff;
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(37, 211, 102, 0.3);
+    }
+    .empty-box {
+      background: #fff; border: 1px dashed var(--border-pink);
+      border-radius: var(--radius-lg); padding: 2.5rem 1.5rem; text-align: center; color: var(--brown-muted);
+    }
 
-        h2 {
-            color: #d4af37;
-        }
+    /* Testimonials & Tips */
+    .testimonials-grid, .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.3rem; }
+    .testimonial-card, .tip-card {
+      background: #fff; border: 1px solid var(--border-pink); border-radius: var(--radius-lg);
+      padding: 1.5rem; box-shadow: var(--shadow-soft);
+    }
+    .stars-row { display: flex; gap: 0.2rem; color: var(--gold-mid); margin-bottom: 0.7rem; }
+    .testimonial-text { margin: 0 0 1rem; font-style: italic; }
+    .testimonial-author strong { display: block; color: var(--pink-deep); }
+    .testimonial-author span { font-size: 0.85rem; color: var(--brown-muted); }
+    .tip-number {
+      display: inline-grid; place-items: center; width: 38px; height: 38px;
+      border-radius: 999px; background: var(--gold-soft); color: var(--gold-dark);
+      font-weight: 800; margin-bottom: 0.75rem;
+    }
+    .tip-card h3 { margin: 0 0 0.45rem; font-size: 1.15rem; }
+    .tip-summary { margin: 0 0 0.5rem; font-weight: 700; color: var(--pink-deep); font-size: 0.92rem; }
+    .tip-body { margin: 0; font-size: 0.9rem; color: var(--brown-muted); }
+    .faq-wrap { margin: 3rem auto 0; max-width: 780px; }
+    .faq-heading { text-align: center; font-family: 'Playfair Display', Georgia, serif; font-size: 1.6rem; margin-bottom: 1rem; }
+    .faq-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .faq-item { background: #fff; border: 1px solid var(--border-pink); border-radius: var(--radius-md); padding: 1rem 1.2rem; }
+    .faq-item summary { cursor: pointer; font-weight: 800; }
+    .faq-item p { margin: 0.65rem 0 0; color: var(--brown-muted); font-size: 0.94rem; }
 
-        footer {
-            background: #000;
-            text-align: center;
-            padding: 20px;
-            border-top: 1px solid #d4af37;
-        }
-    </style>
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 2.2rem; align-items: start; }
+    .info-list { display: grid; gap: 0.7rem; margin: 1.4rem 0 1.8rem; }
+    .info-pill {
+      background: rgba(255,255,255,0.9); border: 1px solid var(--border-pink);
+      border-radius: var(--radius-md); padding: 0.85rem 1rem;
+      display: flex; justify-content: space-between; gap: 1rem;
+    }
+    .info-pill strong { color: var(--gold-dark); }
+    .contact-card {
+      background: #fff; border: 1px solid var(--border-pink);
+      border-radius: var(--radius-lg); padding: 1.8rem; box-shadow: var(--shadow-soft);
+    }
+    .contact-card h3 { margin: 0 0 0.25rem; font-size: 1.4rem; }
+    .cf-form { display: flex; flex-direction: column; gap: 0.9rem; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; }
+    .field label { font-weight: 700; font-size: 0.88rem; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 0.72rem 0.9rem; border-radius: 12px;
+      border: 1px solid var(--border-pink); background: #fffdfd;
+      color: var(--brown-text); font: inherit; font-size: 0.95rem; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--pink-hot); box-shadow: 0 0 0 3px rgba(239, 77, 144, 0.16);
+    }
+    .alert-ok, .alert-error { border-radius: 12px; padding: 0.78rem 0.95rem; font-size: 0.9rem; font-weight: 600; }
+    .alert-ok { background: #e3f9ef; color: #166a46; border: 1px solid #9de1c2; }
+    .alert-error { background: #ffe8ee; color: #a11c3e; border: 1px solid #f4b2c4; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(76, 42, 18, 0.45); backdrop-filter: blur(4px);
+      display: grid; place-items: center; padding: 1rem;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-card {
+      position: relative; width: min(560px, 100%); max-height: 92vh; overflow-y: auto;
+      background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border-pink);
+      padding: 1.8rem; box-shadow: 0 24px 60px rgba(76, 42, 18, 0.25);
+    }
+    .modal-card h3 { margin: 0.5rem 0 0.25rem; font-size: 1.45rem; }
+    .modal-card h3 span { color: var(--pink-hot); font-family: 'Dancing Script', cursive; font-size: 1.3em; }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
+      border-radius: 999px; border: 1px solid var(--border-pink); background: var(--pink-blush);
+      color: var(--brown-text); cursor: pointer; font-weight: 700;
+    }
+    .admin-list { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.8rem; }
+    .admin-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+      padding: 0.65rem 0.8rem; border-radius: 12px; border: 1px solid var(--pink-blush);
+      background: #fffafd; font-size: 0.88rem;
+    }
+    .admin-row select { border-radius: 8px; border: 1px solid var(--border-pink); padding: 0.25rem 0.4rem; font: inherit; }
+
+    /* Footer */
+    .cf-footer { background: #fff; border-top: 2px solid var(--border-pink); padding: 2rem 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .footer-brand { font-family: 'Dancing Script', cursive; font-size: 1.7rem; color: var(--pink-hot); }
+    .footer-sub { margin: 0; font-size: 0.85rem; color: var(--gold-dark); font-weight: 700; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; font-weight: 700; font-size: 0.9rem; }
+    .footer-links a:hover { color: var(--pink-hot); }
+    .footer-admin-btn {
+      border: none; cursor: pointer; font: inherit; font-weight: 700;
+      color: var(--gold-dark); padding: 0.3rem 0.78rem; border-radius: 999px; background: var(--gold-soft);
+    }
+
+    @media (max-width: 1020px) {
+      .nav-divider, .nav-spacer { display: none; }
+      .nav-mobile-toggle { display: inline-grid; place-items: center; }
+      .floating-nav { flex-wrap: wrap; border-radius: 22px; }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; padding: 0.7rem 0 0.3rem; gap: 0.5rem; }
+      .nav-links.is-open { display: flex; }
+      .hero-stage { grid-template-columns: 1fr; padding-bottom: 9rem; gap: 0.4rem; }
+      .hero-left-quote, .hero-right-quote { padding-top: 0; }
+      .hero-right-quote { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-trust-inner { justify-content: center; }
+    }
+    @media (max-width: 600px) {
+      .field-row { grid-template-columns: 1fr; }
+      .trust-items { justify-content: center; }
+      .btn-hero-cta { font-size: 1.3rem; padding: 0.8rem 1.4rem; }
+      .deco-paw { display: none; }
+    }
+  </style>
 </head>
-
 <body>
+  <header class="floating-nav-wrap">
+    <div class="floating-nav">
+      <a href="#inicio" class="nav-brand">
+        <svg width="40" height="40" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="cf-g1" x1="0" y1="0" x2="120" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#A66B18" /><stop offset="35%" stop-color="#F5D37E" /><stop offset="65%" stop-color="#C98D2B" /><stop offset="100%" stop-color="#8E5912" />
+            </linearGradient>
+          </defs>
+          <path d="M12 52L60 12L108 52M88 35V22H97V43M25 46V82H95V46" stroke="url(#cf-g1)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <g fill="url(#cf-g1)" transform="translate(38 35) scale(0.68)">
+            <ellipse cx="16" cy="22" rx="6" ry="8.5" transform="rotate(-18 16 22)" /><ellipse cx="32" cy="14" rx="6" ry="9" /><ellipse cx="48" cy="22" rx="6" ry="8.5" transform="rotate(18 48 22)" />
+            <path d="M18 43c0-8.5 7-14 14-14s14 5.5 14 14c0 6-4 10-8.5 10-2.5 0-3.5-1.5-5.5-1.5s-3 1.5-5.5 1.5C22 53 18 49 18 43z" />
+          </g>
+        </svg>
+        <span class="nav-brand-text">
+          <span class="nav-brand-top">Casa dos</span>
+          <span class="nav-brand-script">Filhotes</span>
+        </span>
+      </a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <button type="button" class="nav-mobile-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Menu principal">
+        <a href="#inicio" class="nav-pill-active">Início</a>
+        <a href="#sobre" class="nav-link"><span class="icon-gold-dark">🐾</span> Sobre Nós</a>
+        <a href="#filhotes" class="nav-link"><span class="icon-gold-dark">🐾</span> Nossos Filhotes</a>
+        <span class="nav-spacer" aria-hidden="true"></span>
+        <a href="#depoimentos" class="nav-link"><span class="icon-gold">★</span> Depoimentos</a>
+        <a href="#dicas" class="nav-link"><span class="icon-gold">ℹ</span> Dicas</a>
+        <a href="#contato" class="nav-link">Contato</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="#contato" class="nav-cta-pink" id="headerWaLink" target="_blank" rel="noopener noreferrer">Fale Conosco</a>
+      </nav>
+    </div>
+  </header>
 
-    <header>
-        <h1>CASA DOS FILHOTES</h1>
-        <p>Canil • Qualidade • Amor • Companhia</p>
-
-        <nav>
-            <a href="#inicio">Início</a>
-            <a href="#sobre">Sobre Nós</a>
-            <a href="#filhotes">Filhotes</a>
-            <a href="#contato">Contato</a>
-        </nav>
-    </header>
-
-    <div class="banner" id="inicio">
-        <h2>Seu novo melhor amigo!</h2>
-
-        <p>
-            Conheça nossos adoráveis Filhotes.
-        </p>
-
-        <a href="#filhotes" class="botao">
-            Conhecer Filhotes
-        </a>
+  <section id="inicio" class="hero-banner">
+    <div class="hero-bg-media" aria-hidden="true">
+      <img src="./images/hero-banner.jpg" alt="" class="hero-bg-img" />
+      <div class="hero-bg-overlay"></div>
     </div>
 
-    <section id="sobre">
-        <h2>Sobre Nosso Canil</h2>
+    <svg class="deco-paw paw-pink-1" width="58" height="58" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><ellipse cx="18" cy="24" rx="6.5" ry="9" transform="rotate(-20 18 24)"/><ellipse cx="32" cy="16" rx="6.5" ry="9.5"/><ellipse cx="46" cy="24" rx="6.5" ry="9" transform="rotate(20 46 24)"/><ellipse cx="53" cy="39" rx="5.5" ry="7.8" transform="rotate(35 53 39)"/><path d="M18 44c0-9 7.5-15 14-15s14 6 14 15c0 6.5-4.5 11-9.5 11-2.5 0-3.5-1.5-4.5-1.5s-2 1.5-4.5 1.5C22.5 55 18 50.5 18 44z"/></svg>
+    <svg class="deco-paw paw-gold-1" width="34" height="34" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><ellipse cx="18" cy="24" rx="6.5" ry="9" transform="rotate(-20 18 24)"/><ellipse cx="32" cy="16" rx="6.5" ry="9.5"/><ellipse cx="46" cy="24" rx="6.5" ry="9" transform="rotate(20 46 24)"/><path d="M18 44c0-9 7.5-15 14-15s14 6 14 15c0 6.5-4.5 11-9.5 11-2.5 0-3.5-1.5-4.5-1.5s-2 1.5-4.5 1.5C22.5 55 18 50.5 18 44z"/></svg>
+    <svg class="deco-paw paw-pink-2" width="28" height="28" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><ellipse cx="18" cy="24" rx="6.5" ry="9" transform="rotate(-20 18 24)"/><ellipse cx="32" cy="16" rx="6.5" ry="9.5"/><ellipse cx="46" cy="24" rx="6.5" ry="9" transform="rotate(20 46 24)"/><path d="M18 44c0-9 7.5-15 14-15s14 6 14 15c0 6.5-4.5 11-9.5 11-2.5 0-3.5-1.5-4.5-1.5s-2 1.5-4.5 1.5C22.5 55 18 50.5 18 44z"/></svg>
+    <svg class="deco-paw paw-pink-3" width="30" height="30" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><ellipse cx="18" cy="24" rx="6.5" ry="9" transform="rotate(-20 18 24)"/><ellipse cx="32" cy="16" rx="6.5" ry="9.5"/><ellipse cx="46" cy="24" rx="6.5" ry="9" transform="rotate(20 46 24)"/><path d="M18 44c0-9 7.5-15 14-15s14 6 14 15c0 6.5-4.5 11-9.5 11-2.5 0-3.5-1.5-4.5-1.5s-2 1.5-4.5 1.5C22.5 55 18 50.5 18 44z"/></svg>
+    <svg class="deco-paw paw-gold-2" width="38" height="38" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><ellipse cx="18" cy="24" rx="6.5" ry="9" transform="rotate(-20 18 24)"/><ellipse cx="32" cy="16" rx="6.5" ry="9.5"/><ellipse cx="46" cy="24" rx="6.5" ry="9" transform="rotate(20 46 24)"/><path d="M18 44c0-9 7.5-15 14-15s14 6 14 15c0 6.5-4.5 11-9.5 11-2.5 0-3.5-1.5-4.5-1.5s-2 1.5-4.5 1.5C22.5 55 18 50.5 18 44z"/></svg>
 
-        <p>
-            A Casa dos Filhotes é dedicada à criação
-            responsável, ao amor e ao cuidado com nossos cães.
-        </p>
-    </section>
+    <div class="container hero-stage">
+      <div class="hero-left-quote">
+        <p class="script-quote">Filhotes saudáveis,<br />com muito <span>amor</span> e cuidado!</p>
+        <svg viewBox="0 0 220 34" fill="none" class="quote-flourish" aria-hidden="true"><path d="M8 14C56 14 78 26 102 22M212 14C164 14 142 26 118 22" stroke="#B87E20" stroke-width="2.4" stroke-linecap="round"/><path d="M110 29C110 29 97 21 97 12.5C97 8.5 100.2 5.5 104 5.5C106.8 5.5 109 7 110 9C111 7 113.2 5.5 116 5.5C119.8 5.5 123 8.5 123 12.5C123 21 110 29 110 29Z" stroke="#B87E20" stroke-width="2.4"/></svg>
+      </div>
 
-
-<section id="filhotes">
-    <h2>Nossos Filhotes</h2>
-
-    <p>Conheça nossos pequenos Teckels!</p>
-
-    <div class="galeria">
-
-        <div class="card">
-            <img src="imagens/filhote1.jpg"
-                 alt="Filhote Teckel Chocolate Arlequim">
-
-            <h3>Teckel Chocolate Arlequim</h3>
-
-            <p>Pelagem longa • Muito carinho</p>
+      <div class="hero-emblem" aria-label="Casa dos Filhotes - Amor em cada patinha">
+        <svg class="hero-house-svg" viewBox="0 0 360 180" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="hero-gold" x1="20" y1="10" x2="340" y2="170" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#9E6517"/><stop offset="28%" stop-color="#F8DC88"/><stop offset="52%" stop-color="#C88A24"/><stop offset="76%" stop-color="#FBE5A2"/><stop offset="100%" stop-color="#895411"/>
+            </linearGradient>
+          </defs>
+          <path d="M28 112L180 18L332 112M270 73V40H295V88M68 92V164M292 92V164" stroke="url(#hero-gold)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+          <g fill="url(#hero-gold)" transform="translate(142 54) scale(1.18)">
+            <ellipse cx="14" cy="24" rx="6.2" ry="8.8" transform="rotate(-22 14 24)"/><ellipse cx="32" cy="14" rx="6.5" ry="9.5"/><ellipse cx="50" cy="24" rx="6.2" ry="8.8" transform="rotate(22 50 24)"/>
+            <path d="M16 44c0-9 7.5-14.5 16-14.5S48 35 48 44c0 6.5-4.5 10.5-9.5 10.5-2.5 0-4-1.5-6.5-1.5s-4 1.5-6.5 1.5C20.5 54.5 16 50.5 16 44z"/>
+          </g>
+        </svg>
+        <div class="hero-emblem-text">
+          <span class="hero-title-top">Casa dos</span>
+          <span class="hero-title-script">Filhotes</span>
+          <span class="hero-tagline-caps">AMOR EM CADA PATINHA</span>
+          <svg viewBox="0 0 220 34" fill="none" class="hero-flourish" aria-hidden="true"><path d="M8 14C56 14 78 26 102 22M212 14C164 14 142 26 118 22" stroke="#B87E20" stroke-width="2.4" stroke-linecap="round"/><path d="M110 29C110 29 97 21 97 12.5C97 8.5 100.2 5.5 104 5.5C106.8 5.5 109 7 110 9C111 7 113.2 5.5 116 5.5C119.8 5.5 123 8.5 123 12.5C123 21 110 29 110 29Z" stroke="#B87E20" stroke-width="2.4"/></svg>
         </div>
+      </div>
 
+      <div class="hero-right-quote">
+        <ul class="script-list">
+          <li>Qualidade</li>
+          <li>&bull; Carinho</li>
+          <li>&bull; Compromisso</li>
+        </ul>
+        <svg viewBox="0 0 220 34" fill="none" class="quote-flourish" aria-hidden="true"><path d="M8 14C56 14 78 26 102 22M212 14C164 14 142 26 118 22" stroke="#B87E20" stroke-width="2.4" stroke-linecap="round"/><path d="M110 29C110 29 97 21 97 12.5C97 8.5 100.2 5.5 104 5.5C106.8 5.5 109 7 110 9C111 7 113.2 5.5 116 5.5C119.8 5.5 123 8.5 123 12.5C123 21 110 29 110 29Z" stroke="#B87E20" stroke-width="2.4"/></svg>
+      </div>
     </div>
-</section>
 
-    </section>
+    <div class="hero-trust-strip">
+      <div class="container hero-trust-inner">
+        <div class="trust-items">
+          <div class="trust-item"><span class="trust-ring">♥</span><span>Cuidado<br />Especial</span></div>
+          <div class="trust-item"><span class="trust-ring">✔</span><span>Saúde<br />Garantida</span></div>
+          <div class="trust-item"><span class="trust-ring">⌂</span><span>Criados em<br />Ambiente Familiar</span></div>
+          <div class="trust-item"><span class="trust-ring">🐾</span><span>Raças<br />Selecionadas</span></div>
+        </div>
+        <a href="#filhotes" class="btn-hero-cta">
+          <span>🐾</span>
+          <span>Conheça nossos Filhotes</span>
+          <span class="cta-arrow" aria-hidden="true">&rsaquo;</span>
+        </a>
+      </div>
+    </div>
 
-    <section id="contato">
-        <h2>Entre em Contato</h2>
+    <div class="hero-wave-gold" aria-hidden="true">
+      <svg viewBox="0 0 1440 88" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="wave-gold-grad" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#B87E20"/><stop offset="25%" stop-color="#F4D37B"/><stop offset="50%" stop-color="#B87E20"/><stop offset="75%" stop-color="#F4D37B"/><stop offset="100%" stop-color="#B87E20"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,18 Q360,64 720,46 T1440,18 L1440,88 L0,88 Z" fill="#FFE6EE"/>
+        <path d="M0,18 Q360,64 720,46 T1440,18" fill="none" stroke="url(#wave-gold-grad)" stroke-width="6"/>
+      </svg>
+      <span class="wave-paw-center">🐾</span>
+    </div>
+  </section>
 
-        <p>Fale conosco pelo WhatsApp.</p>
+  <section id="sobre" class="section-blush">
+    <div class="container about-grid">
+      <div>
+        <span class="section-eyebrow">Sobre Nós</span>
+        <h2 class="section-title">Criação responsável, feita com <span>muito amor</span></h2>
+        <p class="body-lead">Na <strong>Casa dos Filhotes</strong>, cada filhote cresce em ambiente familiar, recebendo socialização, acompanhamento veterinário rigoroso e carinho em cada fase do desenvolvimento.</p>
+        <div class="about-highlights">
+          <div class="mini-card"><strong>Acompanhamento Veterinário</strong><span>Vacinação e vermifugação em dia conforme a idade.</span></div>
+          <div class="mini-card"><strong>Pós-venda Acolhedor</strong><span>Orientamos sua família na adaptação e nos primeiros cuidados.</span></div>
+          <div class="mini-card"><strong>Transparência Total</strong><span>Visitas agendadas, fotos reais e procedência comprovada.</span></div>
+        </div>
+      </div>
+      <div class="about-collage" id="racasCollage"></div>
+    </div>
+  </section>
 
-  
-<a
-    href="https://wa.me/5511947682160?text=Olá%2C%20gostaria%20de%20conhecer%20os%20filhotes%20da%20Casa%20dos%20Filhotes"
-    class="botao"
-    target="_blank"
->
-    🟢 Falar pelo WhatsApp
-</a>
+  <section id="filhotes" class="section-cream">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-eyebrow">Nossos Filhotes</span>
+        <h2 class="section-title">Encontre seu novo <span>melhor amigo</span></h2>
+        <p class="body-muted">Catálogo atualizado em tempo real pelo Supabase.</p>
+      </div>
+      <div class="catalog-filters">
+        <div class="filter-pills" id="racaFilters"></div>
+        <div class="filter-pills" id="sexoFilters">
+          <button type="button" class="filter-pill filter-pill-sm is-active" data-sexo="todos">Todos</button>
+          <button type="button" class="filter-pill filter-pill-sm" data-sexo="femea">Fêmeas</button>
+          <button type="button" class="filter-pill filter-pill-sm" data-sexo="macho">Machos</button>
+        </div>
+      </div>
+      <div class="puppies-grid" id="puppiesGrid">
+        <div class="empty-box"><p>Carregando filhotes fofinhos...</p></div>
+      </div>
+    </div>
+  </section>
 
-    </section>
+  <section id="depoimentos" class="section-blush">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-eyebrow">Depoimentos</span>
+        <h2 class="section-title">Famílias felizes com a <span>Casa dos Filhotes</span></h2>
+      </div>
+      <div class="testimonials-grid" id="depoimentosGrid"></div>
+    </div>
+  </section>
 
-    <footer>
-        <p>© 2026 Casa dos Filhotes - Canil</p>
-    </footer>
+  <section id="dicas" class="section-cream">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-eyebrow">Dicas e Cuidados</span>
+        <h2 class="section-title">Tudo para receber seu <span>filhote</span> com carinho</h2>
+      </div>
+      <div class="tips-grid" id="dicasGrid"></div>
+      <div class="faq-wrap">
+        <h3 class="faq-heading">Perguntas Frequentes</h3>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </div>
+  </section>
 
+  <section id="contato" class="section-blush">
+    <div class="container contact-grid">
+      <div>
+        <span class="section-eyebrow">Contato</span>
+        <h2 class="section-title">Vamos conversar sobre seu <span>próximo companheiro</span>?</h2>
+        <p class="body-lead">Chame no WhatsApp ou envie uma mensagem. Todos os contatos ficam salvos com segurança no Supabase.</p>
+        <div class="info-list">
+          <div class="info-pill"><strong>Localização</strong><span id="cfgCidade">São Paulo - SP</span></div>
+          <div class="info-pill"><strong>Atendimento</strong><span id="cfgHorario">Seg a Sáb, das 9h às 18h</span></div>
+          <div class="info-pill"><strong>Instagram</strong><span id="cfgInstagram">@casadosfilhotes</span></div>
+        </div>
+        <a href="#contato" id="contactWaBtn" target="_blank" rel="noopener noreferrer" class="btn-hero-cta">
+          <span>Chamar no WhatsApp</span>
+        </a>
+      </div>
+
+      <form id="contactForm" class="cf-form contact-card">
+        <h3>Envie uma mensagem</h3>
+        <p class="muted-sm">Agende uma visita ou tire dúvidas sobre nossas próximas ninhadas.</p>
+        <div id="contactFeedback" hidden></div>
+        <div class="field-row">
+          <div class="field"><label for="cNome">Nome completo</label><input id="cNome" required minlength="2" placeholder="Seu nome" /></div>
+          <div class="field"><label for="cTel">WhatsApp</label><input id="cTel" required minlength="8" placeholder="(11) 99999-9999" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="cEmail">E-mail</label><input id="cEmail" type="email" required placeholder="voce@exemplo.com" /></div>
+          <div class="field"><label for="cCidade">Cidade / UF</label><input id="cCidade" placeholder="São Paulo - SP" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cTipo">Assunto</label>
+            <select id="cTipo">
+              <option value="contato">Tirar dúvidas</option>
+              <option value="visita">Agendar visita ao canil</option>
+              <option value="lista_espera">Entrar na lista de espera</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cRaca">Raça de interesse</label>
+            <select id="cRaca"><option value="">Ainda estou escolhendo</option></select>
+          </div>
+        </div>
+        <div class="field"><label for="cMsg">Mensagem</label><textarea id="cMsg" rows="4" placeholder="Conte um pouco sobre o filhote que você está procurando..."></textarea></div>
+        <button type="submit" class="btn-pink-gloss btn-full" id="contactSubmit">Enviar mensagem</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="cf-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">Casa dos Filhotes</strong>
+        <p class="footer-sub" id="cfgSlogan">Amor em cada patinha</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre Nós</a>
+        <a href="#filhotes">Nossos Filhotes</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato">Contato</a>
+        <button type="button" class="footer-admin-btn" id="openAdminBtn">Área Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Reserva -->
+  <div class="modal-backdrop" id="reserveModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reserveTitle">
+      <button type="button" class="modal-close" id="closeReserveBtn" aria-label="Fechar">✕</button>
+      <span class="section-eyebrow">Reserva / Interesse</span>
+      <h3 id="reserveTitle">Quero conhecer <span id="reserveName"></span></h3>
+      <p class="muted-sm" id="reserveSub"></p>
+      <div id="reserveFeedback" hidden></div>
+      <form id="reserveForm" class="cf-form">
+        <div class="field"><label for="rNome">Seu nome</label><input id="rNome" required minlength="2" placeholder="Ex.: Maria Clara" /></div>
+        <div class="field-row">
+          <div class="field"><label for="rTel">WhatsApp</label><input id="rTel" required minlength="8" placeholder="(11) 99999-9999" /></div>
+          <div class="field"><label for="rCidade">Cidade / UF</label><input id="rCidade" placeholder="São Paulo - SP" /></div>
+        </div>
+        <div class="field"><label for="rEmail">E-mail</label><input id="rEmail" type="email" required placeholder="voce@exemplo.com" /></div>
+        <div class="field"><label for="rMsg">Mensagem</label><textarea id="rMsg" rows="3"></textarea></div>
+        <button type="submit" class="btn-pink-gloss btn-full" id="reserveSubmit">Enviar interesse</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Admin (protegido por Supabase Auth + RLS app_metadata.role = 'admin') -->
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <button type="button" class="modal-close" id="closeAdminBtn" aria-label="Fechar">✕</button>
+      <span class="section-eyebrow">Área Administrativa</span>
+      <h3 id="adminModalTitle">Painel <span>Casa dos Filhotes</span></h3>
+      <div id="adminFeedback" hidden></div>
+
+      <form id="adminLoginForm" class="cf-form">
+        <p class="muted-sm">Entre com sua conta de administrador do Supabase.</p>
+        <div class="field"><label for="aEmail">E-mail</label><input id="aEmail" type="email" required placeholder="admin@casadosfilhotes.com.br" /></div>
+        <div class="field"><label for="aPass">Senha</label><input id="aPass" type="password" required placeholder="Sua senha" /></div>
+        <button type="submit" class="btn-pink-gloss btn-full">Entrar</button>
+      </form>
+
+      <div id="adminPanel" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.8rem;">
+          <span class="muted-sm" id="adminUserEmail" style="margin:0;"></span>
+          <button type="button" class="footer-admin-btn" id="adminLogoutBtn">Sair</button>
+        </div>
+        <strong>Status dos Filhotes</strong>
+        <div class="admin-list" id="adminFilhotesList"></div>
+        <strong style="display:block;margin-top:1.1rem;">Últimas Reservas / Contatos</strong>
+        <div class="admin-list" id="adminReservasList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    // Apenas chave pública publishable (segura no frontend com RLS ativo no Supabase)
+    const SUPABASE_URL = 'https://bjzlmampeqdivlkswctn.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_h_nf7yS5OdEUoGx9pJHSOw_3KTjFdRk';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const state = {
+      racas: [],
+      filhotes: [],
+      selectedRaca: 'todas',
+      selectedSexo: 'todos',
+      whatsapp: '5511999999999',
+      modalFilhote: null,
+    };
+
+    const STATUS_LABEL = {
+      disponivel: 'Disponível',
+      reservado: 'Reservado',
+      vendido: 'Adotado',
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      }[ch]));
+    }
+
+    function safeImgUrl(url) {
+      const raw = String(url ?? '').trim();
+      if (!raw) return './images/filhote-mel.jpg';
+      if (raw.startsWith('/images/')) return '.' + raw;
+      if (raw.startsWith('./') || raw.startsWith('https://')) return raw;
+      return './images/filhote-mel.jpg';
+    }
+
+    function formatBRL(value) {
+      if (value === null || value === undefined || Number.isNaN(Number(value))) return 'Consulte';
+      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(Number(value));
+    }
+
+    function formatAge(isoDate) {
+      const birth = new Date(`${isoDate}T12:00:00`);
+      const days = Math.max(0, Math.floor((Date.now() - birth.getTime()) / 86400000));
+      if (days < 14) return `${days} dias`;
+      if (days < 60) return `${Math.floor(days / 7)} semanas`;
+      const m = Math.floor(days / 30);
+      return m === 1 ? '1 mês' : `${m} meses`;
+    }
+
+    function showFeedback(el, type, text) {
+      el.hidden = false;
+      el.className = type === 'ok' ? 'alert-ok' : 'alert-error';
+      el.textContent = text;
+    }
+
+    function renderFilters() {
+      const wrap = document.getElementById('racaFilters');
+      const pills = [
+        `<button type="button" class="filter-pill ${state.selectedRaca === 'todas' ? 'is-active' : ''}" data-raca="todas">Todas as raças</button>`,
+        ...state.racas.map((r) =>
+          `<button type="button" class="filter-pill ${state.selectedRaca === r.id ? 'is-active' : ''}" data-raca="${escapeHtml(r.id)}">${escapeHtml(r.nome)}</button>`
+        ),
+      ];
+      wrap.innerHTML = pills.join('');
+      wrap.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedRaca = btn.dataset.raca;
+          renderFilters();
+          renderFilhotes();
+        });
+      });
+
+      const select = document.getElementById('cRaca');
+      select.innerHTML = `<option value="">Ainda estou escolhendo</option>` +
+        state.racas.map((r) => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.nome)}</option>`).join('');
+    }
+
+    function renderRacasCollage() {
+      const wrap = document.getElementById('racasCollage');
+      wrap.innerHTML = state.racas.slice(0, 3).map((r) => `
+        <div class="breed-mini-card">
+          <img src="${escapeHtml(safeImgUrl(r.imagem_capa_url))}" alt="${escapeHtml(r.nome)}" class="breed-mini-img" />
+          <div>
+            <strong>${escapeHtml(r.nome)}</strong>
+            <span>${escapeHtml(r.temperamento || 'Dócil e companheiro')}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFilhotes() {
+      const grid = document.getElementById('puppiesGrid');
+      const phone = state.whatsapp.replace(/\D/g, '');
+      const list = state.filhotes.filter((f) => {
+        if (state.selectedRaca !== 'todas' && f.raca_id !== state.selectedRaca) return false;
+        if (state.selectedSexo !== 'todos' && f.sexo !== state.selectedSexo) return false;
+        return true;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-box"><p>Nenhum filhote encontrado para este filtro.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((f) => {
+        const racaNome = f.raca?.nome || 'Raça selecionada';
+        const waMsg = encodeURIComponent(`Olá! Vi o(a) filhote ${f.nome} (${racaNome}) no site Casa dos Filhotes!`);
+        const btnLabel = f.status === 'disponivel' ? 'Tenho interesse' : f.status === 'reservado' ? 'Entrar na lista' : 'Já adotado';
+        return `
+          <article class="puppy-card">
+            <div class="puppy-image-wrap">
+              <img src="${escapeHtml(safeImgUrl(f.foto_principal_url))}" alt="${escapeHtml(f.nome)}" class="puppy-image" />
+              <span class="puppy-status status-${escapeHtml(f.status)}">${escapeHtml(STATUS_LABEL[f.status] || f.status)}</span>
+            </div>
+            <div class="puppy-body">
+              <div class="puppy-top">
+                <div>
+                  <span class="puppy-breed">${escapeHtml(racaNome)}</span>
+                  <h3>${escapeHtml(f.nome)}</h3>
+                </div>
+                <strong class="puppy-price">${escapeHtml(formatBRL(f.preco))}</strong>
+              </div>
+              <p class="puppy-meta">${f.sexo === 'femea' ? 'Fêmea' : 'Macho'} • ${escapeHtml(formatAge(f.data_nascimento))}${f.cor ? ' • ' + escapeHtml(f.cor) : ''}</p>
+              ${f.descricao ? `<p class="puppy-desc">${escapeHtml(f.descricao)}</p>` : ''}
+              <div class="puppy-chips">
+                ${f.pedigree_incluso ? '<span class="chip-gold">Pedigree</span>' : ''}
+                ${f.vacinado ? '<span class="chip-pink">Vacinado</span>' : ''}
+                ${f.vermifugado ? '<span class="chip-cream">Vermifugado</span>' : ''}
+                ${f.microchipado ? '<span class="chip-gold">Microchip</span>' : ''}
+              </div>
+              <div class="puppy-actions">
+                <button type="button" class="btn-pink-gloss btn-sm-full" data-reserve-id="${escapeHtml(f.id)}" ${f.status === 'vendido' ? 'disabled' : ''}>♥ ${btnLabel}</button>
+                <a class="btn-wa-icon" href="https://wa.me/${encodeURIComponent(phone)}?text=${waMsg}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp sobre ${escapeHtml(f.nome)}">✆</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-reserve-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = state.filhotes.find((x) => x.id === btn.dataset.reserveId);
+          if (!item) return;
+          state.modalFilhote = item;
+          document.getElementById('reserveName').textContent = item.nome;
+          document.getElementById('reserveSub').textContent = `${item.raca?.nome || 'Filhote'} • ${formatBRL(item.preco)}`;
+          document.getElementById('rMsg').value = `Olá! Tenho interesse em saber mais sobre o(a) filhote ${item.nome}.`;
+          document.getElementById('reserveFeedback').hidden = true;
+          document.getElementById('reserveModal').hidden = false;
+        });
+      });
+    }
+
+    async function loadSiteData() {
+      const [racasRes, filhotesRes, depoRes, dicasRes, faqRes, cfgRes] = await Promise.all([
+        supabase.from('racas').select('id,nome,slug,temperamento,imagem_capa_url').eq('ativo', true).order('nome'),
+        supabase.from('filhotes').select('id,raca_id,nome,sexo,data_nascimento,cor,preco,status,pedigree_incluso,microchipado,vermifugado,vacinado,descricao,foto_principal_url,raca:racas(id,nome,slug)').neq('status', 'indisponivel').order('destaque', { ascending: false }).order('created_at', { ascending: false }),
+        supabase.from('depoimentos').select('nome_cliente,cidade_uf,nome_filhote,avaliacao,comentario').eq('aprovado', true).order('created_at', { ascending: false }).limit(6),
+        supabase.from('dicas').select('titulo,resumo,conteudo').eq('ativo', true).order('ordem'),
+        supabase.from('faq').select('pergunta,resposta').eq('ativo', true).order('ordem'),
+        supabase.from('configuracoes_site').select('chave,valor'),
+      ]);
+
+      if (cfgRes.data) {
+        const cfg = Object.fromEntries(cfgRes.data.map((r) => [r.chave, r.valor]));
+        if (cfg.whatsapp) state.whatsapp = cfg.whatsapp;
+        if (cfg.cidade_uf) document.getElementById('cfgCidade').textContent = cfg.cidade_uf;
+        if (cfg.horario_atendimento) document.getElementById('cfgHorario').textContent = cfg.horario_atendimento;
+        if (cfg.instagram) document.getElementById('cfgInstagram').textContent = cfg.instagram;
+        if (cfg.slogan) document.getElementById('cfgSlogan').textContent = cfg.slogan;
+      }
+
+      const phone = state.whatsapp.replace(/\D/g, '');
+      const waHref = `https://wa.me/${encodeURIComponent(phone)}?text=${encodeURIComponent('Olá! Vim pelo site Casa dos Filhotes!')}`;
+      document.getElementById('headerWaLink').href = waHref;
+      document.getElementById('contactWaBtn').href = waHref;
+
+      state.racas = racasRes.data || [];
+      state.filhotes = (filhotesRes.data || []).map((row) => ({
+        ...row,
+        raca: Array.isArray(row.raca) ? row.raca[0] : row.raca,
+      }));
+
+      renderFilters();
+      renderRacasCollage();
+      renderFilhotes();
+
+      document.getElementById('depoimentosGrid').innerHTML = (depoRes.data || []).map((d) => `
+        <article class="testimonial-card">
+          <div class="stars-row">${'★'.repeat(Math.max(1, Math.min(5, d.avaliacao || 5)))}</div>
+          <p class="testimonial-text">“${escapeHtml(d.comentario)}”</p>
+          <div class="testimonial-author">
+            <strong>${escapeHtml(d.nome_cliente)}</strong>
+            <span>${escapeHtml([d.cidade_uf, d.nome_filhote ? 'Tutor(a) de ' + d.nome_filhote : null].filter(Boolean).join(' • '))}</span>
+          </div>
+        </article>
+      `).join('');
+
+      document.getElementById('dicasGrid').innerHTML = (dicasRes.data || []).map((t, i) => `
+        <article class="tip-card">
+          <span class="tip-number">0${i + 1}</span>
+          <h3>${escapeHtml(t.titulo)}</h3>
+          <p class="tip-summary">${escapeHtml(t.resumo)}</p>
+          <p class="tip-body">${escapeHtml(t.conteudo)}</p>
+        </article>
+      `).join('');
+
+      document.getElementById('faqList').innerHTML = (faqRes.data || []).map((q) => `
+        <details class="faq-item">
+          <summary>${escapeHtml(q.pergunta)}</summary>
+          <p>${escapeHtml(q.resposta)}</p>
+        </details>
+      `).join('');
+    }
+
+    // Sexo filters & Mobile menu
+    document.getElementById('sexoFilters').querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedSexo = btn.dataset.sexo;
+        document.getElementById('sexoFilters').querySelectorAll('button').forEach((b) => b.classList.toggle('is-active', b === btn));
+        renderFilhotes();
+      });
+    });
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('is-open');
+    });
+
+    // Reserve modal
+    document.getElementById('closeReserveBtn').addEventListener('click', () => {
+      document.getElementById('reserveModal').hidden = true;
+    });
+    document.getElementById('reserveForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.modalFilhote) return;
+      const fb = document.getElementById('reserveFeedback');
+      const btn = document.getElementById('reserveSubmit');
+      btn.disabled = true;
+      try {
+        const { error } = await supabase.from('reservas_contatos').insert({
+          filhote_id: state.modalFilhote.id,
+          raca_interesse_id: state.modalFilhote.raca_id,
+          nome_cliente: document.getElementById('rNome').value.trim(),
+          email: document.getElementById('rEmail').value.trim(),
+          telefone_whatsapp: document.getElementById('rTel').value.trim(),
+          cidade_uf: document.getElementById('rCidade').value.trim() || null,
+          mensagem: document.getElementById('rMsg').value.trim() || null,
+          tipo: 'reserva',
+          status: 'novo',
+        });
+        if (error) {
+          showFeedback(fb, 'error', 'Não foi possível enviar. Confira os dados e tente novamente.');
+        } else {
+          showFeedback(fb, 'ok', `Interesse em ${state.modalFilhote.nome} enviado com sucesso! Entraremos em contato.`);
+          e.target.reset();
+        }
+      } catch {
+        showFeedback(fb, 'error', 'Erro de conexão. Tente novamente.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Contact form
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('contactFeedback');
+      const btn = document.getElementById('contactSubmit');
+      btn.disabled = true;
+      try {
+        const { error } = await supabase.from('reservas_contatos').insert({
+          raca_interesse_id: document.getElementById('cRaca').value || null,
+          nome_cliente: document.getElementById('cNome').value.trim(),
+          email: document.getElementById('cEmail').value.trim(),
+          telefone_whatsapp: document.getElementById('cTel').value.trim(),
+          cidade_uf: document.getElementById('cCidade').value.trim() || null,
+          mensagem: document.getElementById('cMsg').value.trim() || null,
+          tipo: document.getElementById('cTipo').value,
+          status: 'novo',
+        });
+        if (error) {
+          showFeedback(fb, 'error', 'Não foi possível enviar sua mensagem. Confira os campos.');
+        } else {
+          showFeedback(fb, 'ok', 'Mensagem enviada com carinho! Nossa equipe responderá em breve.');
+          e.target.reset();
+        }
+      } catch {
+        showFeedback(fb, 'error', 'Erro de conexão. Tente novamente.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Admin Modal (autenticado por Supabase Auth + RLS app_metadata.role = 'admin')
+    async function refreshAdminView() {
+      const loginForm = document.getElementById('adminLoginForm');
+      const panel = document.getElementById('adminPanel');
+      const fb = document.getElementById('adminFeedback');
+      fb.hidden = true;
+
+      const { data: userData } = await supabase.auth.getUser();
+      const user = userData?.user;
+      if (!user) {
+        loginForm.hidden = false;
+        panel.hidden = true;
+        return;
+      }
+
+      if (user.app_metadata?.role !== 'admin') {
+        loginForm.hidden = true;
+        panel.hidden = true;
+        showFeedback(fb, 'error', 'Conta autenticada sem permissão de administrador (app_metadata.role = admin).');
+        return;
+      }
+
+      loginForm.hidden = true;
+      panel.hidden = false;
+      document.getElementById('adminUserEmail').textContent = user.email || 'Admin';
+
+      const [filRes, resRes] = await Promise.all([
+        supabase.from('filhotes').select('id,nome,status').order('created_at', { ascending: false }),
+        supabase.from('reservas_contatos').select('id,nome_cliente,telefone_whatsapp,tipo,status').order('created_at', { ascending: false }).limit(15),
+      ]);
+
+      const fList = document.getElementById('adminFilhotesList');
+      fList.innerHTML = (filRes.data || []).map((f) => `
+        <div class="admin-row">
+          <strong>${escapeHtml(f.nome)}</strong>
+          <select data-admin-filhote="${escapeHtml(f.id)}">
+            <option value="disponivel" ${f.status === 'disponivel' ? 'selected' : ''}>Disponível</option>
+            <option value="reservado" ${f.status === 'reservado' ? 'selected' : ''}>Reservado</option>
+            <option value="vendido" ${f.status === 'vendido' ? 'selected' : ''}>Vendido</option>
+            <option value="indisponivel" ${f.status === 'indisponivel' ? 'selected' : ''}>Indisponível</option>
+          </select>
+        </div>
+      `).join('');
+
+      fList.querySelectorAll('select').forEach((sel) => {
+        sel.addEventListener('change', async () => {
+          const { error } = await supabase.from('filhotes').update({ status: sel.value }).eq('id', sel.dataset.adminFilhote);
+          if (error) showFeedback(fb, 'error', 'Erro ao atualizar status.');
+          else { showFeedback(fb, 'ok', 'Status atualizado!'); loadSiteData(); }
+        });
+      });
+
+      const rList = document.getElementById('adminReservasList');
+      rList.innerHTML = (resRes.data || []).length
+        ? resRes.data.map((r) => `
+          <div class="admin-row">
+            <div><strong>${escapeHtml(r.nome_cliente)}</strong><div class="muted-sm" style="margin:0;">${escapeHtml(r.telefone_whatsapp)} • ${escapeHtml(r.tipo)}</div></div>
+            <span>${escapeHtml(r.status)}</span>
+          </div>
+        `).join('')
+        : `<div class="muted-sm">Nenhum contato recebido ainda.</div>`;
+    }
+
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+      document.getElementById('adminModal').hidden = false;
+      refreshAdminView();
+    });
+    document.getElementById('closeAdminBtn').addEventListener('click', () => {
+      document.getElementById('adminModal').hidden = true;
+    });
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('adminFeedback');
+      const { error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById('aEmail').value.trim(),
+        password: document.getElementById('aPass').value,
+      });
+      if (error) showFeedback(fb, 'error', 'E-mail ou senha inválidos.');
+      else refreshAdminView();
+    });
+    document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      refreshAdminView();
+    });
+
+    loadSiteData().catch(() => {
+      document.getElementById('puppiesGrid').innerHTML = `<div class="empty-box"><p>Erro ao conectar ao Supabase. Recarregue a página.</p></div>`;
+    });
+  </script>
 </body>
 </html>
